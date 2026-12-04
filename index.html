@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Siena by Crown Asia, Bacoor | Lots from ₱14.755M · House and Lot</title>
-<meta name="description" content="Siena by Crown Asia, a Tuscan-inspired pre-selling village in Bacoor, Cavite. Residential lots from ₱14,755,000 (₱65,000 per sqm) and Crown Asia house-and-lot packages. Get your sample computation from Jonathan Rebullo, Country Manager under Vistaland.">
+<title>Siena by Crown Asia, Bacoor | House and Lot from ₱22M · Villar City</title>
+<meta name="description" content="Siena by Crown Asia, a Tuscan-inspired pre-selling village in Villar City, Bacoor. Crown Asia house-and-lot packages from ₱22 million on lots of 180 to 380 sqm, turnover Q4 2028. Get your sample computation from Jonathan Rebullo, Country Manager under Vistaland.">
 <meta property="og:title" content="Siena by Crown Asia: a Tuscan-inspired village in Bacoor">
-<meta property="og:description" content="Pre-selling lots from ₱14,755,000 and house-and-lot packages near CAVITEX and MCX. Get your sample computation.">
+<meta property="og:description" content="Crown Asia house-and-lot packages from ₱22 million, plus residential lots, in Villar City, Bacoor. Get your sample computation.">
 <meta property="og:image" content="https://siena.rebullojonathan.com/images/hero-aerial.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1067">
@@ -268,8 +268,8 @@
   .seller-card .contact{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
   .seller-top{display:flex;align-items:center;gap:16px}
   .seller-title{font-size:14px;font-weight:600;color:var(--gold-ink);margin-top:-4px}
-  .seller-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;flex:none;box-shadow:0 0 0 3px var(--gold)}
-  @media(min-width:760px){.seller-photo{width:120px;height:120px}}
+  .seller-photo{width:112px;height:140px;border-radius:14px;object-fit:cover;object-position:50% 18%;flex:none;box-shadow:0 0 0 3px var(--gold)}
+  @media(min-width:760px){.seller-photo{width:148px;height:185px}}
 
   /* ===== Floating "Book appointment" button (stays visible while scrolling) ===== */
   .book-float{position:fixed;top:14px;right:14px;z-index:40;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:#fff;color:var(--deep);font-weight:600;font-size:14px;text-decoration:none;box-shadow:0 6px 20px rgba(0,0,0,.22);transition:opacity .25s,transform .25s}
@@ -452,6 +452,157 @@
   #form-status.celebrate p{color:#F0E3CE}
   #form-status.celebrate .small{color:#E0CFB6}
   #form-status.celebrate .btn{background:#D2A86E;color:#6B4423;font-weight:700}
+
+/* ===== House model picker: one model shown at a time ===== */
+.hm-hint{display:flex;align-items:center;gap:7px;margin:22px 0 10px;
+  font-size:13px;font-weight:600;letter-spacing:.02em;color:#9a7853}
+.hm-hint i{font-style:normal;font-size:15px}
+.hm-chips{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 22px}
+/* Raised, tappable look; the selected chip sits "pressed in" instead. */
+.hm-chip{position:relative;cursor:pointer;font:inherit;text-align:left;
+  padding:10px 34px 10px 16px;border-radius:999px;
+  border:1.5px solid rgba(122,82,42,.3);background:#fff;color:#6b4a2a;
+  box-shadow:0 3px 0 rgba(122,82,42,.16), 0 4px 10px -6px rgba(60,38,18,.4);
+  transition:transform .12s, box-shadow .12s, background .15s, border-color .15s}
+.hm-chip b{display:block;font-size:15px;font-weight:700}
+.hm-chip span{display:block;font-size:11.5px;opacity:.7;margin-top:1px}
+/* the little chevron marks it as something to open */
+.hm-chip::after{content:"\203A";position:absolute;right:14px;top:50%;
+  transform:translateY(-50%);font-size:19px;line-height:1;opacity:.5}
+.hm-chip:hover{border-color:rgba(122,82,42,.6);transform:translateY(-2px);
+  box-shadow:0 5px 0 rgba(122,82,42,.18), 0 8px 16px -8px rgba(60,38,18,.5)}
+.hm-chip:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(122,82,42,.16)}
+.hm-chip:focus-visible{outline:3px solid rgba(122,82,42,.35);outline-offset:3px}
+.hm-chip.is-on{padding-right:16px;background:#6b4423;border-color:#6b4423;color:#fff;
+  transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.28)}
+.hm-chip.is-on span{opacity:.85}
+.hm-chip.is-on::after{content:"";right:auto;left:50%;top:auto;bottom:-20px;
+  transform:translateX(-50%);opacity:1;width:0;height:0;
+  border-left:9px solid transparent;border-right:9px solid transparent;
+  border-top:9px solid #6b4423}
+.hm-stage{border:1px solid rgba(122,82,42,.18);border-radius:16px;overflow:hidden;background:#fff}
+.hm-panel{display:grid;grid-template-columns:1.25fr 1fr}
+.hm-panel[hidden]{display:none}
+.hm-media{background:#f3ece4;aspect-ratio:16/11}
+.hm-media img{display:block;width:100%;height:100%;object-fit:cover}
+/* `hidden` must win over the display rule above, or the plan stacks under the photo */
+.hm-media img[hidden]{display:none}
+.hm-media .hm-plan{object-fit:contain;background:#fff;padding:14px}
+.hm-info{padding:26px 28px;display:flex;flex-direction:column}
+.hm-info h3{margin:0 0 4px;font-size:27px}
+.hm-info .size{font-size:13.5px;color:#8a6a4a;margin-bottom:14px}
+.hm-info .house-feat{margin:0 0 20px;line-height:1.6}
+.hm-actions{margin-top:auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.hm-full{font-size:13.5px;color:#6b4423}
+@media(max-width:780px){
+  .hm-panel{grid-template-columns:1fr}
+  .hm-media{min-height:230px}
+  .hm-info{padding:20px}
+}
+
+/* ===== Crown Asia models: picker, tabs and per-model computation ===== */
+.newmodels{padding:58px 0 10px}
+.nm-note{font-size:12.5px;line-height:1.6;color:#8a6a4a;background:#faf5ef;
+  border-left:3px solid #c9a227;padding:10px 14px;border-radius:0 8px 8px 0;margin:14px 0 0;max-width:72ch}
+.nm-chips{display:flex;flex-wrap:wrap;gap:11px;margin:0 0 22px}
+.nm-chip{position:relative;cursor:pointer;font:inherit;text-align:left;
+  padding:10px 32px 10px 16px;border-radius:999px;border:1.5px solid rgba(122,82,42,.3);
+  background:#fff;color:#6b4a2a;box-shadow:0 3px 0 rgba(122,82,42,.16), 0 4px 10px -6px rgba(60,38,18,.4);
+  transition:transform .12s, box-shadow .12s, background .15s, border-color .15s}
+.nm-chip b{display:block;font-size:15px;font-weight:700}
+.nm-chip span{display:block;font-size:11.5px;opacity:.7;margin-top:1px}
+.nm-chip::after{content:"\203A";position:absolute;right:13px;top:50%;transform:translateY(-50%);font-size:19px;line-height:1;opacity:.5}
+.nm-chip:hover{border-color:rgba(122,82,42,.6);transform:translateY(-2px);
+  box-shadow:0 5px 0 rgba(122,82,42,.18), 0 8px 16px -8px rgba(60,38,18,.5)}
+.nm-chip:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(122,82,42,.16)}
+.nm-chip:focus-visible{outline:3px solid rgba(122,82,42,.35);outline-offset:3px}
+.nm-chip.is-on{padding-right:16px;background:#6b4423;border-color:#6b4423;color:#fff;
+  transform:translateY(2px);box-shadow:inset 0 2px 5px rgba(0,0,0,.28)}
+.nm-chip.is-on span{opacity:.85}
+.nm-chip.is-on::after{content:"";right:auto;left:50%;top:auto;bottom:-20px;transform:translateX(-50%);
+  opacity:1;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:9px solid #6b4423}
+
+.nm-stage{border:1px solid rgba(122,82,42,.18);border-radius:16px;overflow:hidden;background:#fff}
+.nm-panel[hidden]{display:none}
+.nm-tabs{display:flex;gap:2px;background:#f3ece4;border-bottom:1px solid rgba(122,82,42,.14);padding:6px 6px 0}
+.nm-tab{flex:1;cursor:pointer;font:inherit;font-size:13.5px;font-weight:700;padding:11px 8px;
+  border:0;background:transparent;color:#8a6a4a;border-radius:10px 10px 0 0;transition:.15s}
+.nm-tab:hover{background:rgba(255,255,255,.6);color:#6b4423}
+.nm-tab.is-on{background:#fff;color:#6b4423;box-shadow:0 -2px 0 #c9a227 inset}
+.nm-body[data-nm-body="house"]{display:grid;grid-template-columns:1.2fr 1fr}
+/* must come after the display rule above, or a hidden tab body still shows */
+.nm-panel .nm-body[hidden]{display:none}
+.nm-media{background:#f3ece4;aspect-ratio:16/10}
+.nm-media img{display:block;width:100%;height:100%;object-fit:cover}
+.nm-info{padding:24px 26px}
+.nm-tier{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;
+  padding:4px 10px;border-radius:999px;margin-bottom:9px}
+.nm-tier-signature{background:#6b4423;color:#f4e3bd}
+.nm-tier-premium{background:#e8ddcd;color:#6b4423}
+.nm-info h3{margin:0 0 3px;font-size:28px}
+.nm-sizes{font-size:13.5px;color:#8a6a4a;margin-bottom:13px}
+.nm-blurb{margin:0 0 13px;line-height:1.6}
+.nm-feats{margin:0;font-size:12.5px;line-height:1.75;color:#8a6a4a}
+.nm-planimg{display:block;width:100%;height:auto;background:#fff}
+
+.nm-calcbody{padding:22px 26px 26px}
+.nm-controls{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:18px}
+.nm-controls label{flex:1;min-width:230px;font-size:12.5px;font-weight:700;color:#6b4423}
+.nm-controls select{display:block;width:100%;margin-top:6px;min-height:44px;font:inherit;
+  padding:0 12px;border:1.5px solid rgba(122,82,42,.3);border-radius:10px;background:#fff;color:#3a2a1c}
+.nm-table{width:100%;border-collapse:collapse;font-size:14px}
+.nm-table td{padding:8px 0;border-bottom:1px solid rgba(122,82,42,.12)}
+.nm-table td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nm-table tr.due td{border-top:2px solid #6b4423;border-bottom:0;font-size:17px;font-weight:800;color:#6b4423;padding-top:11px}
+.nm-table tr.sub td{color:#8a6a4a}
+.nm-bank{margin-top:20px}
+.nm-bank h4{margin:0 0 8px;font-size:14px;color:#6b4423}
+.nm-bank table{width:100%;border-collapse:collapse;font-size:13.5px}
+.nm-bank th,.nm-bank td{padding:7px 8px;border-bottom:1px solid rgba(122,82,42,.12);text-align:right;font-variant-numeric:tabular-nums}
+.nm-bank th:first-child,.nm-bank td:first-child{text-align:left}
+.nm-bank thead th{color:#8a6a4a;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase}
+.nm-fine{margin:14px 0 0;font-size:11.5px;line-height:1.6;color:#9a7853}
+@media(max-width:820px){
+  .nm-body[data-nm-body="house"]{grid-template-columns:1fr}
+  .nm-tab{font-size:12px;padding:10px 4px}
+  .nm-calcbody{padding:18px}
+}
+
+/* ===== Solar and EV band ===== */
+.green{background:linear-gradient(180deg,#6b4423,#54331a);color:#f6ecdc;padding:56px 0;margin:46px 0 0}
+.green .kicker{color:#e3c07a}
+.green h2{color:#fff;margin:6px 0 10px}
+.green .muted{color:#dcc9ae;max-width:62ch}
+.green-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:28px 0 0}
+.green-card{background:rgba(255,255,255,.07);border:1px solid rgba(243,226,196,.22);
+  border-radius:16px;padding:26px 26px 24px}
+.green-card svg{width:42px;height:42px;color:#e3c07a;margin-bottom:14px}
+.green-card h3{margin:0 0 8px;font-size:24px;color:#fff}
+.green-card p{margin:0;line-height:1.65;color:#e4d3bb;font-size:14.5px}
+.green-also{margin:22px 0 0;font-size:13px;line-height:1.7;color:#cdb897;max-width:86ch}
+@media(max-width:780px){.green-grid{grid-template-columns:1fr}.green{padding:44px 0}}
+
+/* ===== "ask for this month's terms" prompts ===== */
+.nm-ask{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  margin:18px 0 0;padding:14px 16px;background:#faf5ef;border:1px solid rgba(122,82,42,.18);border-radius:12px}
+.nm-ask p{margin:0;font-size:13px;line-height:1.55;color:#6b4a2a;max-width:52ch}
+.nm-ask b{color:#6b4423}
+.nm-ask .btn{white-space:nowrap;padding:10px 18px;font-size:13.5px}
+@media(max-width:620px){.nm-ask .btn{width:100%;text-align:center}}
+  .ask-note{font-size:13px;border-left:3px solid #c9a227;padding-left:12px;margin:16px 0 22px}
+
+/* ===== Why Siena: four facts and one drive-time row ===== */
+.fcts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 18px}
+.fct{text-align:center;padding:16px 8px 14px;border:1px solid rgba(122,82,42,.16);border-radius:14px;background:#fdfaf6}
+.fct svg{width:22px;height:22px;color:#c9a227;margin-bottom:9px}
+.fct b{display:block;font-family:var(--serif,inherit);font-size:19px;color:#6b4423;line-height:1.15}
+.fct span{display:block;font-size:11.5px;color:#9a7853;margin-top:3px}
+.drive{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.drive span{font-size:12.5px;color:#8a6a4a;border:1px solid rgba(122,82,42,.2);
+  border-radius:999px;padding:6px 13px;background:#fff}
+.drive span b{color:#6b4423;font-size:13.5px}
+.drive small{font-size:11.5px;color:#a89073;margin-left:2px}
+@media(max-width:560px){.fcts{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -468,14 +619,14 @@
     <div class="hero-grid">
       <div>
         <!-- "Pre-selling Development" per the official Crown Asia inventory sheets -->
-        <div class="eyebrow">Pre-selling · Crown Asia · Bacoor, Cavite</div>
+        <div class="eyebrow">Pre-selling · Crown Asia · Villar City, Bacoor</div>
         <h1>A Tuscan-inspired village in <em>Bacoor</em></h1>
-        <p class="sub">Residential lots from <b class="gold">₱14,755,000</b> (₱65,000 per sqm) · six Crown Asia house models, with this month's house-and-lot prices on request</p>
+        <p class="sub">House and lot from <b class="gold">₱22 million</b> · thirteen Crown Asia models · turnover Q4 2028</p>
         <!-- Lowest lot price on the official lot-only sample computations issued Nov 12, 2026 (227 sqm lots) -->
-        <p class="remaining">Lot prices per the official sample computations <span>· as of Nov 12, 2026</span></p>
+        <p class="remaining">Prices per Crown Asia's official computation <span>· 26 November 2026</span></p>
         <div class="ctas">
           <a class="btn" href="#inquire">Request a private presentation</a>
-          <a class="btn btn-outline" href="#houses">See houses and lots</a>
+          <a class="btn btn-outline" href="#homes">See the homes</a>
         </div>
       </div>
       <div class="hero-img">
@@ -489,8 +640,8 @@
 <!-- ===================== PROMO TEASER (layer 3: no prices, unit numbers or deadlines) ===================== -->
 <div class="teaser">
   <div class="wrap">
-    <p>✨ <b>This month's offers</b> include special spot cash discounts on lots and house-and-lot packages. Promos change monthly.</p>
-    <a class="btn btn-dark" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20what%20are%20this%20month%27s%20Siena%20promos%3F" target="_blank" rel="noopener">Ask about this month's promos</a>
+    <p>✨ <b>This month's spot cash discount is not published here.</b> Send me the model and lot size you're looking at and I'll send you the current computation.</p>
+    <a class="btn btn-dark" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%20and%20promos%3F" target="_blank" rel="noopener">Get this month's terms</a>
   </div>
 </div>
 
@@ -499,135 +650,478 @@
      Murano, Sapphire, Francesco). No prices: the house-and-lot computations on file expired Oct 31, 2026
      and the inventory sheet is from August 2026. Murano floor area is omitted because the model sheet
      (172 sqm) and the sample computation (159 sqm) disagree. -->
-<section class="models" id="houses">
+<section class="newmodels" id="homes">
   <div class="wrap">
-    <div class="kicker">House and lot · Crown Asia homes</div>
-    <h2>Choose your house model</h2>
-    <p class="muted">Two-storey homes designed for Siena. Tap a card to see its floor plan. House-and-lot prices depend on the lot, so ask me for this month's price list.</p>
+    <div class="kicker">House and lot · Crown Asia Premium and Signature Homes</div>
+    <h2>The Premium and Signature collection</h2>
+    <p class="muted">Crown Asia Signature and Premium homes, from 128 to 262 sqm of floor area. Pick a model to see the house, its floor plan, and a sample computation for the lot size you want.</p>
+    <p class="nm-note">Figures follow Crown Asia's official sample computation dated 26 November 2026. Prices, discounts and availability change without notice — ask me for the current computation before you reserve.</p>
 
-    <div class="units">
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <img src="images/house-grandlladro.jpg" alt="Grand Lladro house model, two-storey Tuscan-style home" loading="lazy" width="1400" height="890">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Grand Lladro</h3><div class="size">219 sqm floor area</div></div></div>
-              <p class="house-feat">Four bedrooms with private T&amp;B, family area, maid's quarters with T&amp;B, powder room, lanai, two-car garage</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Grand Lladro</h3><span>Floor plan · 219 sqm</span></div>
-            <img src="images/plan-grandlladro.jpg" alt="Grand Lladro ground and second floor plans" loading="lazy" width="2000" height="1415">
-            <div class="back-actions"><a href="images/plan-grandlladro.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <img src="images/house-lladro.jpg" alt="Lladro house model, two-storey Tuscan-style home" loading="lazy" width="1400" height="890">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Lladro</h3><div class="size">211 sqm floor area</div></div></div>
-              <p class="house-feat">Three bedrooms with private T&amp;B, office/den, family area, maid's quarters with T&amp;B, lanai, two-car garage</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Lladro</h3><span>Floor plan · 211 sqm</span></div>
-            <img src="images/plan-lladro.jpg" alt="Lladro ground and second floor plans" loading="lazy" width="2000" height="1415">
-            <div class="back-actions"><a href="images/plan-lladro.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <img src="images/house-garnet.jpg" alt="Garnet house model, two-storey Tuscan-style home" loading="lazy" width="1400" height="890">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Garnet</h3><div class="size">162 sqm floor area</div></div></div>
-              <p class="house-feat">Four bedrooms, three T&amp;B, living and dining area, two balconies, two-car garage</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Garnet</h3><span>Floor plan · 162 sqm</span></div>
-            <img src="images/plan-garnet.jpg" alt="Garnet ground and second floor plans" loading="lazy" width="2000" height="1415">
-            <div class="back-actions"><a href="images/plan-garnet.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <!-- Floor-area overlay removed from this render: model sheet (172 sqm) and computation/presentation (159 sqm) disagree -->
-            <img src="images/house-murano.jpg" alt="Murano house model, two-storey Tuscan-style home in olive green" loading="lazy" width="1051" height="590">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Murano</h3><div class="size">Two-storey model · for larger lots</div></div></div>
-              <p class="house-feat">Three bedrooms, guest room, maid's room, four T&amp;B, service area, two-car garage, front porch and balcony</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Murano</h3><span>Floor plan</span></div>
-            <img src="images/plan-murano.jpg" alt="Murano ground and second floor plans" loading="lazy" width="2000" height="1415">
-            <div class="back-actions"><a href="images/plan-murano.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <img src="images/house-francesco.jpg" alt="Francesco house model, two-storey Tuscan-style home in warm ochre" loading="lazy" width="1051" height="592">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Francesco</h3><div class="size">142 sqm floor area</div></div></div>
-              <p class="house-feat">Master's bedroom on the ground floor with T&amp;B, three more bedrooms, maid's room, two shared T&amp;B, two-car garage, front porch and balcony</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Francesco</h3><span>Floor plan · 142 sqm</span></div>
-            <img src="images/plan-francesco.jpg" alt="Francesco ground and second floor plans" loading="lazy" width="1050" height="586">
-            <div class="back-actions"><a href="images/plan-francesco.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="flip" data-flip>
-        <div class="flip-inner">
-          <div class="face unit front house">
-            <img src="images/house-sapphire.jpg" alt="Sapphire house model, two-storey Tuscan-style home with stone pillars" loading="lazy" width="1051" height="590">
-            <div class="house-body">
-              <div class="unit-head"><div><h3>Sapphire</h3><div class="size">110 sqm floor area</div></div></div>
-              <p class="house-feat">Three bedrooms, three T&amp;B, maid's room, one carport, balcony and porch</p>
-            </div>
-            <button type="button" class="flip-btn" data-flip-toggle aria-expanded="false">↻ See floor plan</button>
-          </div>
-          <div class="face unit back" aria-hidden="true">
-            <div class="back-head"><h3>Sapphire</h3><span>Floor plan · 110 sqm</span></div>
-            <img src="images/plan-sapphire.jpg" alt="Sapphire ground and second floor plans" loading="lazy" width="1054" height="588">
-            <div class="back-actions"><a href="images/plan-sapphire.jpg" target="_blank" rel="noopener">View full size</a><button type="button" class="flip-btn" data-flip-toggle>↻ Back</button></div>
-          </div>
-        </div>
-      </div>
+    <div class="hm-hint"><i>☝</i> Tap a model to view it</div>
+    <div class="nm-chips" role="tablist" aria-label="Crown Asia models">
+      <button type="button" class="nm-chip is-on" data-nm="0" aria-selected="true"><b>Grazielle</b><span>262 sqm · Signature</span></button>
+      <button type="button" class="nm-chip" data-nm="1" aria-selected="false"><b>Margrette</b><span>239 sqm · Signature</span></button>
+      <button type="button" class="nm-chip" data-nm="2" aria-selected="false"><b>Livienne</b><span>225 sqm · Signature</span></button>
+      <button type="button" class="nm-chip" data-nm="3" aria-selected="false"><b>Julienne</b><span>177 sqm · Signature</span></button>
+      <button type="button" class="nm-chip" data-nm="4" aria-selected="false"><b>Nerelle</b><span>159 sqm · Premium</span></button>
+      <button type="button" class="nm-chip" data-nm="5" aria-selected="false"><b>Solene</b><span>140 sqm · Premium</span></button>
+      <button type="button" class="nm-chip" data-nm="6" aria-selected="false"><b>Clarence</b><span>128 sqm · Premium</span></button>
     </div>
 
-    <div class="unit request" style="margin-top:12px">
-      <div>
-        <div class="unit-head"><div><h3>Not sure which model fits?</h3><div class="size">House model, lot and budget</div></div></div>
-        <p class="meta" style="margin-top:4px">Tell me your budget and family size, and I'll match you with the right house model and lot, with this month's official computation.</p>
-      </div>
-      <a class="btn" style="margin-top:16px" href="#inquire" data-pick-unit="House and lot: not sure which model">Help me choose</a>
+    <div class="nm-stage">
+      <div class="nm-panel is-on" data-nm-panel="0">
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-grazielle.jpg" alt="Grazielle model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-signature">Crown Signature</span>
+              <h3>Grazielle</h3>
+              <div class="nm-sizes">262 sqm floor area · 224 sqm minimum lot</div>
+              <p class="nm-blurb">A premium four-bedroom home with driver's quarters, show kitchen and pantry, for families who want room for everything.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Four Bedrooms · Maid's and Driver's Quarters · Family, Living and Dining Areas · Show Kitchen with Pantry and Auxiliary Kitchen · Service Area · Storage Room · Four Ensuite Bathrooms · Powder Room · Lanai · Porch · Balcony · Three-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-grazielle.jpg" alt="Grazielle ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="227">227 sqm</option><option value="261">261 sqm</option><option value="273">273 sqm</option><option value="358">358 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Grazielle%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Grazielle</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="1" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-margrette.jpg" alt="Margrette model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-signature">Crown Signature</span>
+              <h3>Margrette</h3>
+              <div class="nm-sizes">239 sqm floor area · 192 sqm minimum lot</div>
+              <p class="nm-blurb">Four ensuite bedrooms and a three-car carport, balanced for families who entertain often.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Four Bedrooms · Maid's Quarter · Family, Living and Dining Areas · Kitchen · Service Area · Four Ensuite Bathrooms · Powder Room · Maid's Toilet and Bath · Lanai · Porch · Balcony · Three-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-margrette.jpg" alt="Margrette ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="282">282 sqm</option><option value="292">292 sqm</option><option value="380">380 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Margrette%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Margrette</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="2" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-livienne.jpg" alt="Livienne model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-signature">Crown Signature</span>
+              <h3>Livienne</h3>
+              <div class="nm-sizes">225 sqm floor area · 224 sqm minimum lot</div>
+              <p class="nm-blurb">The only single-detached model, with an office/den for working from home.</p>
+              <p class="nm-feats">Two-Storey Single Detached · Three Bedrooms · Maid's Quarter · Office/Den · Family, Living and Dining Areas · Kitchen · Service Area · Two Toilets and Baths · Powder Room · Maid's Toilet and Bath · Lanai · Porch · Balcony · Three-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-livienne.jpg" alt="Livienne ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="224">224 sqm</option><option value="229">229 sqm</option><option value="242">242 sqm</option><option value="262">262 sqm</option><option value="275">275 sqm</option><option value="335">335 sqm</option><option value="340">340 sqm</option><option value="347">347 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Livienne%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Livienne</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="3" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-julienne.jpg" alt="Julienne model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-signature">Crown Signature</span>
+              <h3>Julienne</h3>
+              <div class="nm-sizes">177 sqm floor area · 168 sqm minimum lot</div>
+              <p class="nm-blurb">Three ensuite bedrooms and a storage room, sized for growing families.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Three Bedrooms · Maid's Quarter · Family, Living and Dining Areas · Kitchen · Service Area · Storage Room · Three Ensuite Bathrooms · Powder Room · Maid's Toilet and Bath · Porch · Balcony · Two-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-julienne.jpg" alt="Julienne ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="227">227 sqm</option><option value="261">261 sqm</option><option value="273">273 sqm</option><option value="358">358 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Julienne%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Julienne</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="4" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-nerelle.jpg" alt="Nerelle model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-premium">Crown Premium</span>
+              <h3>Nerelle</h3>
+              <div class="nm-sizes">159 sqm floor area · 154 sqm minimum lot</div>
+              <p class="nm-blurb">Four bedrooms and a maid's room with two balconies and carport provision.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Four Bedrooms · Maid's Room · Living and Dining Areas · Kitchen · Three Toilets and Baths · Porch · Two Balconies · Two-Car Carport and Carport Provision</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-nerelle.jpg" alt="Nerelle ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="227">227 sqm</option><option value="261">261 sqm</option><option value="273">273 sqm</option><option value="358">358 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Nerelle%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Nerelle</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="5" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-solene.jpg" alt="Solene model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-premium">Crown Premium</span>
+              <h3>Solene</h3>
+              <div class="nm-sizes">140 sqm floor area · 132 sqm minimum lot</div>
+              <p class="nm-blurb">Four bedrooms with three toilets and baths, the practical family layout.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Four Bedrooms · Living and Dining Areas · Kitchen · Three Toilets and Baths · Porch · Balcony · Two-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-solene.jpg" alt="Solene ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="224">224 sqm</option><option value="227">227 sqm</option><option value="261">261 sqm</option><option value="273">273 sqm</option><option value="347">347 sqm</option><option value="358">358 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Solene%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Solene</a>
+              </div>
+          </div>
+        </div>
+      <div class="nm-panel" data-nm-panel="6" hidden>
+          <div class="nm-tabs" role="tablist">
+            <button type="button" class="nm-tab is-on" data-nm-tab="house">The house</button>
+            <button type="button" class="nm-tab" data-nm-tab="plan">Floor plan</button>
+            <button type="button" class="nm-tab" data-nm-tab="calc">Sample computation</button>
+          </div>
+
+          <div class="nm-body" data-nm-body="house">
+            <div class="nm-media"><img src="images/house-clarence.jpg" alt="Clarence model house at Siena" loading="lazy" width="1200" height="675"></div>
+            <div class="nm-info">
+              <span class="nm-tier nm-tier-premium">Crown Premium</span>
+              <h3>Clarence</h3>
+              <div class="nm-sizes">128 sqm floor area · 132 sqm minimum lot</div>
+              <p class="nm-blurb">Three bedrooms and three toilets and baths, the most accessible way into Siena.</p>
+              <p class="nm-feats">Two-Storey Single Attached · Three Bedrooms · Living and Dining Areas · Kitchen · Three Toilets and Baths · Porch · Balcony · Two-Car Carport</p>
+            </div>
+          </div>
+
+          <div class="nm-body" data-nm-body="plan" hidden>
+            <img class="nm-planimg" src="images/plan-clarence.jpg" alt="Clarence ground and second floor plans" loading="lazy" width="1600" height="900">
+          </div>
+
+          <div class="nm-body nm-calcbody" data-nm-body="calc" hidden>
+            <div class="nm-controls">
+              <label>Lot size
+                <select data-nm-lot>
+                  <option value="227">227 sqm</option><option value="261">261 sqm</option><option value="273">273 sqm</option><option value="358">358 sqm</option>
+                </select>
+              </label>
+              <label>Payment option
+                <select data-nm-term>
+                  <option value="cash">Spot cash — 20% discount</option>
+                  <option value="spot5" selected>5% spot, 15% over 36 months, 80% bank</option>
+                  <option value="dp20">20% down over 36 months, 80% bank</option>
+                </select>
+              </label>
+            </div>
+            <div class="nm-out" data-nm-out></div>
+              <div class="nm-ask">
+                <p><b>These are the 26 November figures.</b> Discounts and payment terms are reviewed monthly — ask me what is running now before you decide.</p>
+                <a class="btn" href="https://wa.me/639431301792?text=Hi%20Jonathan%2C%20I%27m%20looking%20at%20the%20Clarence%20at%20Siena.%20What%20are%20this%20month%27s%20payment%20terms%3F" target="_blank" rel="noopener">Ask about the Clarence</a>
+              </div>
+          </div>
+        </div>
     </div>
-    <p class="small muted" style="margin-top:10px">House perspectives are artist's renderings. The developer may alter plans and specifications without prior notice.</p>
   </div>
 </section>
 
-<!-- ===================== FEATURED: LOT ONLY ===================== -->
+<section class="green" id="green">
+  <div class="wrap">
+    <div class="green-head">
+      <div class="kicker">Standard on the seven new models</div>
+      <h2>Solar power and EV charging, built in</h2>
+      <p class="muted">Not an upgrade and not an add-on. All seven Crown Asia Signature and Premium models above are delivered with both, per the official specification sheets.</p>
+    </div>
+
+    <div class="green-grid">
+      <div class="green-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/>
+        </svg>
+        <h3>Solar panels up to 3kW</h3>
+        <p>Generating power from day one, cutting what you draw from the grid every sunny month for the life of the house.</p>
+      </div>
+
+      <div class="green-card">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="2" y="7" width="12" height="13" rx="2"/><path d="M14 11h2.5a2 2 0 0 1 2 2v4a1.5 1.5 0 0 0 3 0V10l-2.5-2.5"/><path d="M7.5 11.5 6 15h3l-1.5 3.5"/>
+        </svg>
+        <h3>EV charging ready</h3>
+        <p>The provision is already in place, so an electric car plugs in at home without rewiring or a separate contractor.</p>
+      </div>
+    </div>
+
+    <p class="green-also">Also standard across both tiers on these seven models: smart lock on the main door, engineered quartz kitchen countertop, INAX or equivalent bath fixtures, stone-coated roofing, and a multipoint water heater provision in every toilet and bath.</p>
+  </div>
+</section>
+
+<section class="models" id="houses">
+  <div class="wrap">
+    <div class="kicker">House and lot · Crown Asia Classic Homes</div>
+    <h2>The Classic collection</h2>
+    <p class="muted">Six two-storey homes from Crown Asia's Classic line at Siena. Pick a model to see it, then tap for its floor plan. House-and-lot prices depend on the lot, so ask me for this month's price list.</p>
+
+    <div class="hm-hint"><i>☝</i> Tap a model to view it</div>
+    <div class="hm-chips" role="tablist" aria-label="House models">
+      <button type="button" class="hm-chip is-on" data-hm="0" aria-selected="true"><b>Grand Lladro</b><span>219 sqm</span></button>
+      <button type="button" class="hm-chip" data-hm="1" aria-selected="false"><b>Lladro</b><span>211 sqm</span></button>
+      <button type="button" class="hm-chip" data-hm="2" aria-selected="false"><b>Garnet</b><span>162 sqm</span></button>
+      <button type="button" class="hm-chip" data-hm="3" aria-selected="false"><b>Murano</b><span>for larger lots</span></button>
+      <button type="button" class="hm-chip" data-hm="4" aria-selected="false"><b>Francesco</b><span>142 sqm</span></button>
+      <button type="button" class="hm-chip" data-hm="5" aria-selected="false"><b>Sapphire</b><span>110 sqm</span></button>
+    </div>
+
+    <div class="hm-stage">
+      <div class="hm-panel is-on" data-hm-panel="0">
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-grandlladro.jpg" alt="Grand Lladro house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-grandlladro.jpg" alt="Grand Lladro floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Grand Lladro</h3>
+            <div class="size">219 sqm floor area</div>
+            <p class="house-feat">Four bedrooms with private T&amp;B, family area, maid's quarters with T&amp;B, powder room, lanai, two-car garage</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-grandlladro.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+      <div class="hm-panel" data-hm-panel="1" hidden>
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-lladro.jpg" alt="Lladro house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-lladro.jpg" alt="Lladro floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Lladro</h3>
+            <div class="size">211 sqm floor area</div>
+            <p class="house-feat">Three bedrooms with private T&amp;B, office/den, family area, maid's quarters with T&amp;B, lanai, two-car garage</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-lladro.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+      <div class="hm-panel" data-hm-panel="2" hidden>
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-garnet.jpg" alt="Garnet house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-garnet.jpg" alt="Garnet floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Garnet</h3>
+            <div class="size">162 sqm floor area</div>
+            <p class="house-feat">Four bedrooms, three T&amp;B, living and dining area, two balconies, two-car garage</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-garnet.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+      <div class="hm-panel" data-hm-panel="3" hidden>
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-murano.jpg" alt="Murano house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-murano.jpg" alt="Murano floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Murano</h3>
+            <div class="size">Two-storey model · for larger lots</div>
+            <p class="house-feat">Three bedrooms, guest room, maid's room, four T&amp;B, service area, two-car garage, front porch and balcony</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-murano.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+      <div class="hm-panel" data-hm-panel="4" hidden>
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-francesco.jpg" alt="Francesco house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-francesco.jpg" alt="Francesco floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Francesco</h3>
+            <div class="size">142 sqm floor area</div>
+            <p class="house-feat">Master's bedroom on the ground floor with T&amp;B, three more bedrooms, maid's room, two shared T&amp;B, two-car garage, front porch and balcony</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-francesco.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+      <div class="hm-panel" data-hm-panel="5" hidden>
+          <div class="hm-media">
+            <img class="hm-photo" src="images/house-sapphire.jpg" alt="Sapphire house model" loading="lazy" width="1400" height="890">
+            <img class="hm-plan" src="images/plan-sapphire.jpg" alt="Sapphire floor plan" loading="lazy" width="2000" height="1415" hidden>
+          </div>
+          <div class="hm-info">
+            <h3>Sapphire</h3>
+            <div class="size">110 sqm floor area</div>
+            <p class="house-feat">Three bedrooms, three T&amp;B, maid's room, one carport, balcony and porch</p>
+            <div class="hm-actions">
+              <button type="button" class="flip-btn hm-toggle" data-hm-toggle>↻ See floor plan</button>
+              <a class="hm-full" href="images/plan-sapphire.jpg" target="_blank" rel="noopener" hidden>View full size</a>
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+</section>
+
 <section class="featured" id="featured" data-asof="2026-11-12">
   <div class="wrap feat-grid">
     <figure class="feat-img">
@@ -752,25 +1246,20 @@
     <div>
       <div class="kicker">Why Siena</div>
       <h2>Tuscany, close to the metro</h2>
-      <p class="muted">Siena by Crown Asia draws on Tuscan villas: travertine and terracotta tones, wrought-iron accents and graceful arches, in a gated village in the City of Bacoor.</p>
-      <!-- Lot count, turnover, amenities: official Siena fact sheet 2026.
-           Sources: official sample computation headers ("Siena at The Farm, Villar City"); crownasia.com.ph
-           ("Crown Asia - A Vista Land Company"; news "Crown Asia Celebrates 30 Years"); brochure (elevation, open space, density) -->
-      <div class="trust">
-        <div><b>Crown Asia</b><span>A Vista Land company, celebrating 30 years of themed residential communities</span></div>
-        <div><b>Villar City</b><span>Officially named Siena at The Farm, Villar City, in Bacoor</span></div>
-        <div><b>Elevated site</b><span>19 to 25 meters above sea level, per the developer's fact sheet</span></div>
+      <p class="muted">A gated Crown Asia village in Villar City, Bacoor — travertine and terracotta, wrought-iron accents and graceful arches, on elevated ground minutes from three expressways.</p>
+
+      <!-- Lot count, open space, elevation and turnover: Siena presentation, 2026 -->
+      <div class="fcts">
+        <div class="fct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg><b>5.9 ha</b><span>master-planned</span></div>
+        <div class="fct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg><b>159</b><span>residential lots</span></div>
+        <div class="fct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg><b>40%</b><span>open space</span></div>
+        <div class="fct"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>Q4 2028</b><span>turnover</span></div>
       </div>
-      <div class="dist">
-        <div><b>Expressways</b><div class="chips"><span>MCX · 10 min</span><span>CAVITEX · 15 min</span><span>C-5 Extension · 20 min</span><span>SLEX · 25 min</span></div></div>
-        <div><b>Airport and LRT-1</b><div class="chips"><span>NAIA T1 · 25 min</span><span>NAIA T3 · 30 min</span><span>Sucat Station · 12 min</span><span>Las Piñas Station (future) · 10 min</span><span>Niog Station (future) · 5 min</span></div></div>
-        <div><b>Nearby</b><div class="chips"><span>NOMO District · 11 min</span><span>Global South · 20 min</span><span>Bacoor City Hall</span><span>Bacoor Doctor's Medical Center</span><span>Augustinian Abbey School</span><span>Las Piñas Science High School</span><span>Saint Francis of Assisi College</span></div></div>
-      </div>
-      <div class="facts">
-        <div><b>5.9 ha</b><span>master-planned community</span></div>
-        <div><b>40%</b><span>open space</span></div>
-        <div><b>159</b><span>lots only, 27 per hectare</span></div>
-        <div><b>Q4 2028</b><span>target turnover</span></div>
+
+      <!-- Drive times per the developer's Prime Connectivity slide -->
+      <div class="drive">
+        <span>MCX <b>10</b></span><span>CAVITEX <b>15</b></span><span>C-5 Ext <b>20</b></span><span>SLEX <b>25</b></span>
+        <small>minutes by car</small>
       </div>
     </div>
   </div>
@@ -892,6 +1381,7 @@
       <li>Today's available lots, house-and-lot prices and this month's promos</li>
       <li>The official computation for the lot or house model you like</li>
     </ul>
+    <p class="muted ask-note">The figures on this page are from the 26 November computation. Prices and payment terms change monthly — I'll bring the current ones.</p>
     <form id="lead-form" novalidate>
       <div>
         <label for="name">Full name *</label>
@@ -1090,7 +1580,7 @@
   <div class="wrap">
     <div class="seller-card">
       <div class="seller-top">
-        <img class="seller-photo" src="images/jonathan.jpg" alt="Jonathan Rebullo, Country Manager, Vistaland" width="440" height="440" loading="lazy">
+        <img class="seller-photo" src="images/jonathan.jpg" alt="Jonathan Rebullo, Country Manager, Vistaland" width="560" height="699" loading="lazy">
         <div>
           <div class="kicker">Your property consultant</div>
           <h2>Jonathan Rebullo</h2>
@@ -1114,7 +1604,7 @@
 <footer>
   <div class="wrap">
     <p><strong>Disclaimer.</strong> This page is maintained by Jonathan Rebullo, Country Manager under Vistaland. It is not the official website of Crown Asia, Household Development Corp. or Vista Land &amp; Lifescapes, Inc.</p>
-    <p>Prices, reservation fees, payment terms, promos and availability are subject to change without prior notice. Lot figures are sample computations based on the official lot-only sample computation sheets issued November 12, 2026, not official quotations. House-and-lot prices are available on request. All images are artist's perspectives for illustration only.</p>
+    <p>Prices, reservation fees, payment terms, promos and availability are subject to change without prior notice. Lot figures are sample computations based on the official lot-only sheets issued November 12, 2026, and house-and-lot figures on the official sheets issued November 26, 2026. These are sample computations, not official quotations. All images are artist's perspectives for illustration only.</p>
     <p>© <span id="year"></span> Jonathan Rebullo</p>
   </div>
 </footer>
@@ -1386,6 +1876,150 @@ document.getElementById("lead-form").addEventListener("submit", async (e) => {
     showDirectSend(payload, "<strong>Sorry, the form could not be sent.</strong> Please tap a button below so your inquiry still reaches me.");
   }
 });
+</script>
+<script>
+/* House model picker: show one model at a time, and swap photo/floor plan in place. */
+(function(){
+  const chips = document.querySelectorAll("[data-hm]");
+  const panels = document.querySelectorAll("[data-hm-panel]");
+  if(!chips.length) return;
+
+  function reset(panel){
+    panel.querySelector(".hm-photo").hidden = false;
+    panel.querySelector(".hm-plan").hidden = true;
+    panel.querySelector(".hm-full").hidden = true;
+    panel.querySelector("[data-hm-toggle]").textContent = "\u21bb See floor plan";
+  }
+
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    const i = chip.dataset.hm;
+    chips.forEach(c => { c.classList.toggle("is-on", c === chip);
+                         c.setAttribute("aria-selected", String(c === chip)); });
+    panels.forEach(p => { const on = p.dataset.hmPanel === i;
+                          p.hidden = !on; p.classList.toggle("is-on", on); if(on) reset(p); });
+  }));
+
+  panels.forEach(panel => {
+    const btn = panel.querySelector("[data-hm-toggle]");
+    btn.addEventListener("click", () => {
+      const plan = panel.querySelector(".hm-plan");
+      const showPlan = plan.hidden;
+      panel.querySelector(".hm-photo").hidden = showPlan;
+      plan.hidden = !showPlan;
+      panel.querySelector(".hm-full").hidden = !showPlan;
+      btn.textContent = showPlan ? "\u21bb Back to the house" : "\u21bb See floor plan";
+    });
+  });
+})();
+</script>
+<script>
+/* ===== Crown Asia model picker and sample computation =====
+   Every rule below was checked against the official computation sheets:
+   TCP = house price + (lot area x P50,000). Discounts in the cash and 5%-spot
+   terms are taken on TCP less the reservation fee; the 20% straight downpayment
+   is taken on the full TCP. Bank amortisation runs at 7.5% per year.
+   The 85% column of the official sheets is understated, so only the 70% and 80%
+   columns -- which match the sheets exactly -- are shown here. */
+(function(){
+  const LOT_RATE = 50000, RESERVATION = 300000, BANK_RATE = 0.075;
+  const MODELS = [{"name": "Grazielle", "house": 22731179}, {"name": "Margrette", "house": 19860155}, {"name": "Livienne", "house": 19884093}, {"name": "Julienne", "house": 15934230}, {"name": "Nerelle", "house": 13468122}, {"name": "Solene", "house": 12133029}, {"name": "Clarence", "house": 11687994}];
+
+  const peso = n => "\u20B1" + Math.round(n).toLocaleString("en-PH");
+  const amort = (p, yrs) => { const r = BANK_RATE/12, n = yrs*12;
+                              return p * r / (1 - Math.pow(1+r, -n)); };
+
+  function rows(model, lot, term){
+    const tcp = model.house + lot * LOT_RATE;
+    const net = tcp - RESERVATION;          // discounts are taken on this
+    let r = [["Total Contract Price", tcp, ""]];
+
+    if (term === "cash"){
+      const disc = net * 0.20;
+      r.push(["Reservation fee", -RESERVATION, "sub"],
+             ["20% discount", -disc, "sub"],
+             ["Amount due", tcp - RESERVATION - disc, "due"]);
+      return {tcp, rows:r, balance:0,
+              note:"Payable within 7 days of reservation."};
+    }
+    if (term === "spot5"){
+      const disc = net * 0.10, dtcp = tcp - disc;
+      const spot = dtcp * 0.05, monthly = dtcp * 0.15 / 36, bal = dtcp * 0.80;
+      r.push(["10% outright discount", -disc, "sub"],
+             ["Discounted contract price", dtcp, ""],
+             ["5% spot downpayment", spot, "sub"],
+             ["Reservation fee", -RESERVATION, "sub"],
+             ["Amount due 30 days after reservation", spot - RESERVATION, "due"],
+             ["15% over 36 months (0% interest)", monthly, "sub"],
+             ["80% balance via bank financing", bal, ""]);
+      return {tcp, rows:r, balance:bal,
+              note:"The 15% is payable monthly over 36 months at 0% interest."};
+    }
+    const dp = tcp * 0.20, monthly = (dp - RESERVATION) / 36, bal = tcp * 0.80;
+    r.push(["20% downpayment", dp, "sub"],
+           ["Reservation fee", -RESERVATION, "sub"],
+           ["20% over 36 months", monthly, "due"],
+           ["80% balance via bank financing", bal, ""]);
+    return {tcp, rows:r, balance:bal,
+            note:"The downpayment less the reservation fee is spread over 36 months."};
+  }
+
+  function render(panel){
+    const model = MODELS[+panel.dataset.nmPanel];
+    const lot = +panel.querySelector("[data-nm-lot]").value;
+    const term = panel.querySelector("[data-nm-term]").value;
+    const res = rows(model, lot, term);
+
+    let html = '<table class="nm-table"><tbody>';
+    for (const [label, val, cls] of res.rows){
+      const shown = val < 0 ? "(" + peso(-val) + ")" : peso(val);
+      html += `<tr class="${cls}"><td>${label}</td><td class="n">${shown}</td></tr>`;
+    }
+    html += "</tbody></table>";
+
+    if (res.balance > 0){
+      html += '<div class="nm-bank"><h4>Estimated monthly amortisation at 7.5% a year</h4>'
+            + '<table><thead><tr><th>Term</th><th>70% financed</th><th>80% financed</th></tr></thead><tbody>';
+      for (const y of [5, 10, 15]){
+        html += `<tr><td>${y} years</td><td>${peso(amort(res.tcp*0.70, y))}</td>`
+              + `<td>${peso(amort(res.tcp*0.80, y))}</td></tr>`;
+      }
+      html += "</tbody></table></div>";
+    }
+    html += `<p class="nm-fine">${res.note} Lot component computed at `
+          + `\u20B150,000 per sqm, the lot component inside Crown Asia's house-and-lot computations. `
+          + `Reservation fee \u20B1300,000, non-refundable. Figures are for illustration `
+          + `and are confirmed by the developer on reservation.</p>`;
+    panel.querySelector("[data-nm-out]").innerHTML = html;
+
+    // carry the selected lot size into the pre-filled message
+    const ask = panel.querySelector(".nm-ask a");
+    if (ask){
+      ask.href = "https://wa.me/639431301792?text=" + encodeURIComponent(
+        `Hi Jonathan, I'm looking at the ${model.name} at Siena on a ${lot} sqm lot. `
+        + "What are this month's payment terms?");
+    }
+  }
+
+  document.querySelectorAll("[data-nm-panel]").forEach(panel => {
+    panel.querySelectorAll("[data-nm-lot],[data-nm-term]").forEach(
+      el => el.addEventListener("change", () => render(panel)));
+    panel.querySelectorAll("[data-nm-tab]").forEach(tab => tab.addEventListener("click", () => {
+      panel.querySelectorAll("[data-nm-tab]").forEach(t => t.classList.toggle("is-on", t === tab));
+      panel.querySelectorAll("[data-nm-body]").forEach(
+        b => b.hidden = b.dataset.nmBody !== tab.dataset.nmTab);
+    }));
+    render(panel);
+  });
+
+  const chips = document.querySelectorAll("[data-nm]");
+  chips.forEach(chip => chip.addEventListener("click", () => {
+    chips.forEach(c => { c.classList.toggle("is-on", c === chip);
+                         c.setAttribute("aria-selected", String(c === chip)); });
+    document.querySelectorAll("[data-nm-panel]").forEach(p => {
+      p.hidden = p.dataset.nmPanel !== chip.dataset.nm;
+    });
+  }));
+})();
 </script>
 </body>
 <script>
